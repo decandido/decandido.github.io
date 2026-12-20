@@ -1,0 +1,63 @@
+# Site settings ---------------------------------------------------------------
+title: Oliver De Candido
+name: Dr.-Ing. Oliver De Candido
+description: >-
+  Dr.-Ing. Oliver De Candido manages research and projects that make machine
+  learning systems safe and trustworthy, from safety cases for automated driving
+  to teaching technical AI safety.
+url: "https://decandido.github.io"
+baseurl: ""
+lang: en
+author:
+  name: Oliver De Candido
+
+# Current role, shown on the home page hero.
+# January switch: change these values (org_url can be left empty).
+role: "Technical Consultant, AI Safety"
+org: "dSPACE"
+org_url: "https://www.dspace.com/"
+
+tagline: >-
+  I manage research and projects that make machine learning systems safe and
+  trustworthy, from safety cases for automated driving to teaching technical
+  AI safety.
+
+# Profiles, used in the hero, footer, and contact block.
+profiles:
+  linkedin: "https://www.linkedin.com/in/decandido"
+  scholar: "https://scholar.google.com/citations?user=B0DF_sUAAAAJ"
+  github: "https://github.com/decandido"
+  email: "oliver.de-candido@tum.de"
+  feedback: "https://www.admonymous.co/decandido"
+
+# Essays ----------------------------------------------------------------------
+permalink: /essays/:title/
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: essay
+  - scope:
+      path: ""
+    values:
+      layout: page
+
+# Build -----------------------------------------------------------------------
+markdown: kramdown
+theme: null # no GitHub Pages theme; all layouts and styles live in this repo
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+exclude:
+  - README.md
+  - CLAUDE.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .bundle

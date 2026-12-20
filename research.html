@@ -1,0 +1,82 @@
+---
+title: Research
+permalink: /research/
+eyebrow: Research
+heading: Making machine learning safe enough to trust
+description: Research by Dr.-Ing. Oliver De Candido on safety arguments, validation, and robustness of ML in safety-critical applications.
+lede: "My research develops methods that support safety arguments for ML in safety-critical applications: validating models, measuring robustness under distribution shift, and turning results into evidence engineers and regulators can use. Before ML, I worked on signal processing for MIMO communication systems."
+---
+<div class="pills pills--below-lede">
+  <a class="pill" href="{{ site.profiles.scholar }}">Google Scholar &nearr;</a>
+  <a class="pill" href="http://mediatum.ub.tum.de/node?cunfold=1430000&amp;dir=1430000&amp;id=1430000">mediaTUM &nearr;</a>
+  <a class="pill" href="https://mediatum.ub.tum.de/doc/1694959/1694959.pdf">Dissertation (PDF) &nearr;</a>
+  <a class="pill" href="{{ site.profiles.github }}">Code on GitHub &nearr;</a>
+</div>
+
+<section class="section section--tight" id="book">
+  <div class="feature">
+    <img class="feature__cover" src="{{ '/images/978-3-032-24993-7.webp' | relative_url }}" alt="Book cover: Machine Learning in Safety-Critical Applications" width="170" loading="lazy">
+    <div class="feature__body">
+      <span class="badge">Book &middot; Springer Nature 2026</span>
+      <h2>Machine Learning in Safety-Critical Applications</h2>
+      <p class="muted">A comprehensive guide to applying ML models in domains where failure has serious consequences. It introduces methods and frameworks for building rigorous safety arguments for ML-based systems, bridging research and the engineering practice required in regulated industries such as automated driving. Co-authored with Dr.-Ing. M. Koller.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="https://link.springer.com/book/9783032249937">View on Springer</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  {% include section-head.html title="Research themes" %}
+  <div class="cards cards--3">
+    {%- for theme in site.data.research_themes %}
+    <article class="card card--media">
+      <div class="card__media card__media--{{ theme.image_fit }}">
+        <img src="{{ theme.image | relative_url }}" alt="{{ theme.image_alt }}" loading="lazy">
+        {%- if theme.image_credit %}<span class="card__credit">{{ theme.image_credit }}</span>{% endif %}
+      </div>
+      <div class="card__body">
+        <p class="kicker">{{ theme.meta }}</p>
+        <h3>{% if theme.url %}<a href="{{ theme.url }}">{{ theme.title }}</a>{% else %}{{ theme.title }}{% endif %}</h3>
+        <p class="muted">{{ theme.text }}</p>
+        <div class="tags">
+          {%- for tag in theme.tags %}<span class="tag">{{ tag }}</span>{% endfor -%}
+        </div>
+      </div>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="section">
+  {% include section-head.html title="Publications" link=site.profiles.scholar link_text="Full list on Scholar" %}
+  {%- if site.data.publications.size > 0 %}
+  <ol class="pubs">
+    {%- for pub in site.data.publications %}
+    <li class="pubs__item">
+      <span class="pubs__year">{{ pub.year }}</span>
+      <span class="pubs__main">
+        <span class="pubs__title">{{ pub.title }}</span>
+        <span class="muted">{{ pub.authors }} &middot; <em>{{ pub.venue }}</em></span>
+      </span>
+      <span class="pubs__links">
+        {%- if pub.pdf %}<a href="{{ pub.pdf }}">PDF</a>{% endif -%}
+        {%- if pub.code %}<a href="{{ pub.code }}">Code</a>{% endif -%}
+      </span>
+    </li>
+    {%- endfor %}
+  </ol>
+  {%- else %}
+  <p class="muted">My papers on ML validation, safety arguments, and robustness for automated driving are listed on <a href="{{ site.profiles.scholar }}">Google Scholar</a> and <a href="http://mediatum.ub.tum.de/node?cunfold=1430000&amp;dir=1430000&amp;id=1430000">mediaTUM</a>.</p>
+  {%- endif %}
+</section>
+
+<section class="section">
+  {% include section-head.html title="Peer review" %}
+  <ul class="tiles">
+    {%- for venue in site.data.reviewing %}
+    <li><strong>{{ venue.short }}</strong> <span class="muted">&middot; {{ venue.name }}</span></li>
+    {%- endfor %}
+  </ul>
+</section>

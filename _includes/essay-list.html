@@ -1,0 +1,23 @@
+{%- comment -%}
+  List of essays. Params: posts (array), limit (optional).
+{%- endcomment -%}
+<div class="rows">
+  {%- assign list = include.posts -%}
+  {%- if include.limit -%}{%- assign list = list | slice: 0, include.limit -%}{%- endif -%}
+  {%- for post in list -%}
+  {%- assign words = post.content | number_of_words -%}
+  {%- assign minutes = words | divided_by: 200 | at_least: 1 %}
+  <a class="row" href="{{ post.url | relative_url }}">
+    <span class="row__main">
+      <span class="row__title serif">{{ post.title }}</span>
+      {%- if post.description %}
+      <span class="row__desc">{{ post.description }}</span>
+      {%- endif %}
+    </span>
+    <span class="row__meta">
+      {%- for tag in post.tags limit: 1 %}<span class="tag">{{ tag }}</span>{% endfor -%}
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%-d %b %Y" }}</time> &middot; {{ minutes }} min
+    </span>
+  </a>
+  {%- endfor %}
+</div>

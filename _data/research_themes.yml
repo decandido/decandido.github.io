@@ -1,0 +1,27 @@
+# Research theme cards on the Research page.
+# image_fit: contain (diagram on a light panel) or cover (photo).
+- title: Validating Machine Learning-based Highly Automated Driving Functions by Diversity
+  meta: Doctorate · TUM & AUDI · 2018–2023
+  url: https://mediatum.ub.tum.de/doc/1694959/1694959.pdf
+  image: /images/cnn.png
+  image_alt: Diagram of a convolutional neural network
+  image_fit: contain
+  text: Validation safety arguments for deep neural networks in driving functions, using time-series object-list data.
+  tags: [representation learning, self-/semi-supervised, interpretability, distribution shift]
+
+- title: Image augmentations for perception safety
+  meta: neurocat · 2023–2024
+  image: /images/iou-object-detection.jpg
+  image_alt: Object detection with intersection-over-union boxes
+  image_fit: cover
+  image_credit: © A. Rosebrock, CC BY-SA 4.0
+  text: Using realistic augmentations from <em>aidkit</em> to build safety arguments for perception models, and to fine-tune them for specific operational design domains.
+  tags: [object detection, segmentation, robustness reporting]
+
+- title: ML and AI safety
+  meta: Ongoing
+  image: /images/dnn.png
+  image_alt: Diagram of a deep neural network
+  image_fit: contain
+  text: Projects on reinforcement learning in automated driving and on detecting adversarial attacks, plus a growing focus on technical AI safety research.
+  tags: [adversarial robustness, reinforcement learning, AI safety]
