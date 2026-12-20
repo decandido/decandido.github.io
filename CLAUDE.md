@@ -1,7 +1,8 @@
 # CLAUDE.md
 
 Personal website of Dr.-Ing. Oliver De Candido. Jekyll site (no theme: `theme: null`), multi-page,
-deep navy dark theme, plain CSS. **Hosted on Cloudflare Pages**, which builds from this GitHub repo
+deep navy dark theme, plain CSS. Live at https://de-candido.com (`url` in `_config.yml`).
+**Hosted on Cloudflare Pages**, which builds from this GitHub repo
 (build command `bundle exec jekyll build`, output `_site`; Ruby from `.ruby-version`). `Gemfile.lock`
 is committed and must keep the `x86_64-linux` platform (`bundle lock --add-platform x86_64-linux`)
 so Cloudflare's Linux builder can install it. Gems mirror GitHub Pages (`github-pages` 233, Jekyll 3.10).

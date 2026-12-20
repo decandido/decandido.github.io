@@ -1,7 +1,7 @@
 # decandido.github.io
 
-Personal website of Dr.-Ing. Oliver De Candido, built with Jekyll and deployed by
-Cloudflare Pages from this repository.
+Personal website of Dr.-Ing. Oliver De Candido at <https://de-candido.com>, built with
+Jekyll and deployed by Cloudflare Pages from this repository.
 
 Cloudflare Pages settings: build command `bundle exec jekyll build`, build output
 directory `_site`. Ruby comes from `.ruby-version`; gems are pinned in `Gemfile.lock`.
