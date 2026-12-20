@@ -1,0 +1,9 @@
+# Key numbers shown in the strip under the home page hero.
+- value: "30+"
+  label: research projects supervised
+- value: "30+"
+  label: AI safety cohorts facilitated
+- value: "2+"
+  label: OEM projects managed at dSPACE
+- value: "2026"
+  label: Springer book on ML safety

@@ -1,0 +1,23 @@
+{%- assign nav_items = "Home|/,Experience|/experience/,Research|/research/,Teaching|/teaching/,Essays|/essays/" | split: "," -%}
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <span class="brand__mark" aria-hidden="true">ODC</span>
+      <span class="brand__name">Oliver De Candido</span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      {%- for item in nav_items -%}
+        {%- assign parts = item | split: "|" -%}
+        {%- assign label = parts[0] -%}
+        {%- assign href = parts[1] -%}
+        {%- if href == "/" -%}
+          {%- if page.url == "/" or page.url == "/index.html" -%}{%- assign active = true -%}{%- else -%}{%- assign active = false -%}{%- endif -%}
+        {%- else -%}
+          {%- if page.url contains href -%}{%- assign active = true -%}{%- else -%}{%- assign active = false -%}{%- endif -%}
+        {%- endif %}
+      <a href="{{ href | relative_url }}"{% if active %} aria-current="page"{% endif %}>{{ label }}</a>
+      {%- endfor %}
+      <a class="nav__cta" href="{{ '/#contact' | relative_url }}">Get in touch</a>
+    </nav>
+  </div>
+</header>

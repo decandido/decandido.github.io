@@ -1,0 +1,31 @@
+# The three "What I do" cards on the home page, in display order.
+- title: Research & Project Management
+  icon: calendar
+  accent: true
+  summary: Scoping, planning, and delivering research and engineering work with clear goals, budgets, and stakeholders.
+  points:
+    - "Project manager on multiple OEM engagements: budget, stakeholders, and risk"
+    - Led a 4-person AI research team through agile sprints at neurocat
+    - Supervised 30+ research projects at TUM, many published
+  link: /experience/
+  link_text: Experience
+
+- title: Safety Research
+  icon: shield
+  summary: Safety cases, evaluation, and robustness under distribution shift for ML systems.
+  points:
+    - "Dr.-Ing., <em>summa cum laude</em>: validating ML-based driving functions"
+    - "Author: <em>ML in Safety-Critical Applications</em> (Springer Nature)"
+    - Reviewer for IEEE ITSC, IEEE IV, IEEE T-IV, and ICBINB @ ICLR/NeurIPS
+  link: /research/
+  link_text: Research
+
+- title: AI Safety Field-Building
+  icon: people
+  summary: Helping people move into technical AI safety through structured, cohort-based courses.
+  points:
+    - "Facilitator, BlueDot Impact <strong>Technical AI Safety</strong>"
+    - 30+ cohorts across BlueDot Impact and CAIS courses, including AGI Strategy and Intro to ML Safety
+    - Also facilitated AI Safety Fundamentals Germany and BlueDot Writing Intensive
+  link: /teaching/
+  link_text: Teaching & facilitation

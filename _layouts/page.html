@@ -1,0 +1,13 @@
+---
+layout: default
+---
+<div class="container page">
+  {%- if page.eyebrow or page.heading %}
+  <header class="page-header">
+    {%- if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow }}</p>{% endif %}
+    <h1>{{ page.heading | default: page.title }}</h1>
+    {%- if page.lede %}<p class="lede">{{ page.lede }}</p>{% endif %}
+  </header>
+  {%- endif %}
+  {{ content }}
+</div>

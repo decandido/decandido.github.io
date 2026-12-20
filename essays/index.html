@@ -1,0 +1,19 @@
+---
+title: Essays
+permalink: /essays/
+eyebrow: Essays
+heading: Essays
+description: Essays by Oliver De Candido on AI safety, safety cases for machine learning, and research management.
+lede: Longer-form thinking on AI safety, safety cases for machine learning, and running research well.
+---
+<div class="narrow essays-index">
+  {%- if site.posts.size > 0 %}
+  {% include essay-list.html posts=site.posts %}
+  <p class="muted small essays-index__rss">Subscribe via <a href="{{ '/feed.xml' | relative_url }}">RSS</a>.</p>
+  {%- else %}
+  <div class="empty">
+    <p><strong>Essays coming soon.</strong></p>
+    <p class="muted">Subscribe via <a href="{{ '/feed.xml' | relative_url }}">RSS</a> to hear when the first one is published.</p>
+  </div>
+  {%- endif %}
+</div>

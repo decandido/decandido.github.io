@@ -1,0 +1,33 @@
+# Featured course on the Teaching page.
+featured:
+  provider: BlueDot Impact
+  name: Technical AI Safety
+  url: https://bluedot.org/courses/technical-ai-safety
+  text: >-
+    I facilitate cohorts of BlueDot Impact's Technical AI Safety course. I lead
+    small-group discussions, keep participants engaged and up to date from week to
+    week, and help people work out where they could contribute to the field.
+  stats:
+    - value: "30+"
+      label: cohorts facilitated
+    - value: "6"
+      label: different courses
+    - value: "2021"
+      label: facilitating since
+
+# Other courses facilitated.
+courses:
+  - provider: BlueDot Impact
+    name: AGI Strategy
+    url: https://bluedot.org/courses/agi-strategy
+  - provider: BlueDot Impact
+    name: AI Safety Fundamentals
+    url: https://aisafetyfundamentals.com/alignment-course-details/
+  - provider: BlueDot Impact
+    name: Writing Intensive
+    url: https://aisafetyfundamentals.com/writing/
+  - provider: Center for AI Safety
+    name: Intro to ML Safety
+    url: https://course.mlsafety.org/
+  - provider: Germany
+    name: AI Safety Fundamentals Germany

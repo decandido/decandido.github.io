@@ -1,0 +1,77 @@
+---
+title: Teaching & Facilitation
+permalink: /teaching/
+eyebrow: Teaching &amp; Facilitation
+heading: Helping people into AI safety
+description: AI safety course facilitation (BlueDot Impact Technical AI Safety and more) and university teaching by Dr.-Ing. Oliver De Candido.
+lede: Since 2021 I have facilitated more than 30 cohorts of online AI and ML safety courses for international participants. During my doctorate, I taught graduate courses at TUM and earned both of Bavaria's certificates for teaching in higher education.
+---
+{%- assign featured = site.data.facilitation.featured %}
+<section class="section section--tight">
+  <div class="feature feature--accent">
+    <div class="feature__body">
+      <span class="badge">Current &middot; Facilitator</span>
+      <h2>{{ featured.provider }}: {{ featured.name }}</h2>
+      <p class="muted">{{ featured.text }}</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="{{ featured.url }}">About the course &nearr;</a>
+      </div>
+    </div>
+    <dl class="stats stats--compact">
+      {%- for stat in featured.stats %}
+      <div class="stats__item">
+        <dt>{{ stat.label }}</dt>
+        <dd>{{ stat.value }}</dd>
+      </div>
+      {%- endfor %}
+    </dl>
+  </div>
+</section>
+
+<section class="section">
+  {% include section-head.html title="Other courses facilitated" %}
+  <ul class="course-grid">
+    {%- for course in site.data.facilitation.courses %}
+    <li>
+      {%- if course.url %}<a class="course" href="{{ course.url }}">{% else %}<div class="course">{% endif %}
+        <span class="kicker">{{ course.provider }}</span>
+        <span class="course__name">{{ course.name }}</span>
+      {%- if course.url %}</a>{% else %}</div>{% endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+
+<div class="split">
+  <section class="section">
+    {% include section-head.html title="University teaching" %}
+    <p class="muted">Teaching assistant at the <a href="https://www.ce.cit.tum.de/msv/home/">Professur für Methoden der Signalverarbeitung (MSV)</a>, TUM, for two graduate courses:</p>
+    <ul class="list-rows list-rows--stacked">
+      <li>
+        <a href="https://www.ce.cit.tum.de/msv/courses/master-lectures/signal-processing-and-machine-learning/"><strong>Signal Processing and Machine Learning</strong></a>
+        <span class="muted">Master's lecture &middot; summer semesters 2018–2021 &middot; 5 ECTS</span>
+      </li>
+      <li>
+        <a href="https://www.ce.cit.tum.de/msv/courses/master-labs/convex-optimization-laboratory/"><strong>Convex Optimization Laboratory</strong></a>
+        <span class="muted">Master's lab &middot; summer semesters 2018–2022 &middot; 5 ECTS</span>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section">
+    {% include section-head.html title="Teaching certificates" %}
+    <p class="muted">Certificate for Teaching in Higher Education at Bavarian Universities (ProLehre, TUM), covering theories of teaching and learning through to advising and counselling students.</p>
+    <div class="certs">
+      <a class="cert" href="https://www.prolehre.tum.de/en/prolehre/programs-services/courses-certification/certificates/foundation-level/"><span class="cert__check">{% include icon.html name="check" %}</span>Foundation level</a>
+      <a class="cert" href="https://www.prolehre.tum.de/en/prolehre/programs-services/courses-certification/certificates/advanced-level/"><span class="cert__check">{% include icon.html name="check" %}</span>Advanced level</a>
+    </div>
+  </section>
+</div>
+
+<a class="banner-link" href="{{ '/experience/' | relative_url }}">
+  <span>
+    <strong>Research supervision</strong>
+    <span class="muted">30+ research projects supervised at TUM, from Master's theses to seminar papers.</span>
+  </span>
+  <span class="banner-link__cta">See experience &rarr;</span>
+</a>

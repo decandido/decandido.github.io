@@ -1,240 +1,90 @@
-<!DOCTYPE HTML>
-<!--
-	Read Only by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Oliver De Candido</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<meta name="author" content="Oliver De Candido" />
-  	  	<meta name="keywords" content="Oliver De Candido, Research, Education, Machine Learning, AI Safety, Autonomous Driving, ADAS, dSPACE, BlueDot Impact, Technical University of Munich, Technische Universität München" />
-  	  	<meta name="description" content="Personal homepage of Dr.-Ing. Oliver De Candido — AI Safety researcher and Technical Consultant specialising in ML-based autonomous driving validation." />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<link rel="stylesheet" href="assets/css/custom.css" />
-	</head>
-	<body class="is-preload">
+---
+layout: default
+title: Oliver De Candido
+description: Dr.-Ing. Oliver De Candido manages research and projects on AI safety, from safety cases for ML-based automated driving to teaching technical AI safety.
+---
+<div class="container">
 
-		<!-- Header -->
-			<section id="header">
-				<header>
-					<span class="image avatar"><img src="images/me.png" alt="" /></span>
-					<h1 id="logo"><a href="#">Dr.-Ing. Oliver De&nbsp;Candido</a></h1>
-					<p>Technical Consultant, AI Safety<br />
-					dSPACE | ex TUM &middot; AUDI &middot; neurocat</p>
-				</header>
-				<nav id="nav">
-					<ul>
-						<li><a href="#about-me" class="active">About Me</a></li>
-						<li><a href="#leadership">Leadership</a></li>
-						<li><a href="#research">Research</a></li>
-						<li><a href="#teaching">Teaching</a></li>
-						<li><a href="#education">Education</a></li>
-						<li><a href="#contact">Contact</a></li>
-					</ul>
-				</nav>
-				<footer>
-					<ul class="icons">
-						<li><a href="https://twitter.com/_0lli3" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
-						<li><a href="https://www.linkedin.com/in/decandido" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
-						<li><a href="https://github.com/decandido" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-						<li><a href="https://scholar.google.com/citations?user=B0DF_sUAAAAJ" class="icon solid fa-graduation-cap"><span class="label">Google Scholar</span></a></li>
-						<li><a href="mailto:oliver.de-candido@tum.de" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
-						<li><a href="https://www.admonymous.co/decandido" class="icon solid fa-comment-dots"><span class="label">Anonymous Feedback</span></a></li>
-					</ul>
-				</footer>
-			</section>
+  <section class="hero">
+    <div class="hero__photo">
+      <img src="{{ '/images/me-480.jpg' | relative_url }}" alt="Portrait of Oliver De Candido" width="200" height="200">
+    </div>
+    <div class="hero__text">
+      <p class="eyebrow">AI Safety &middot; Research &amp; Project Management</p>
+      <h1>{{ site.name }}</h1>
+      <p class="hero__role">{{ site.role }} {% if site.org != "" %}<span class="muted">@ {% if site.org_url != "" %}<a href="{{ site.org_url }}">{{ site.org }}</a>{% else %}{{ site.org }}{% endif %}</span>{% endif %}</p>
+      <p class="lede">{{ site.tagline }}</p>
+      <div class="pills">
+        <a class="pill" href="{{ site.profiles.linkedin }}">{% include icon.html name="linkedin" %}LinkedIn</a>
+        <a class="pill" href="{{ site.profiles.scholar }}">{% include icon.html name="scholar" %}Google Scholar</a>
+        <a class="pill" href="{{ site.profiles.github }}">{% include icon.html name="github" %}GitHub</a>
+        <a class="pill" href="mailto:{{ site.profiles.email }}">{% include icon.html name="email" %}Email</a>
+      </div>
+    </div>
+  </section>
 
-		<!-- Wrapper -->
-			<div id="wrapper">
+  <dl class="stats">
+    {%- for stat in site.data.stats %}
+    <div class="stats__item">
+      <dt>{{ stat.label }}</dt>
+      <dd>{{ stat.value }}</dd>
+    </div>
+    {%- endfor %}
+  </dl>
 
-				<!-- Main -->
-					<div id="main">
+  <section class="section">
+    {% include section-head.html title="What I do" %}
+    <div class="cards cards--3">
+      {%- for pillar in site.data.pillars %}
+      <article class="card{% if pillar.accent %} card--accent{% endif %}">
+        <span class="card__icon">{% include icon.html name=pillar.icon %}</span>
+        <h3>{{ pillar.title }}</h3>
+        <p class="muted">{{ pillar.summary }}</p>
+        <ul class="ticks">
+          {%- for point in pillar.points %}
+          <li>{{ point }}</li>
+          {%- endfor %}
+        </ul>
+        <a class="card__link" href="{{ pillar.link | relative_url }}">{{ pillar.link_text }} &rarr;</a>
+      </article>
+      {%- endfor %}
+    </div>
+  </section>
 
-						<!-- One -->
-							<section id="about-me">
-								<div class="image main" data-position="center">
-									<img src="images/background-v1.jpg" alt="" />
-								</div>
-								<div class="container">
-									<header class="major">
-										<h2>Dr.-Ing. Oliver De Candido</h2>
-										<p>Technical Consultant @ dSPACE</p>
-									</header>
-									<div class="stats-bar">
-										<span class="stat"><strong>30+</strong> research projects supervised</span>
-										<span class="stat"><strong>20+</strong> AI safety cohorts facilitated</span>
-										<span class="stat"><strong>Summa cum laude</strong> Dr.-Ing. &mdash; TUM 2023</span>
-										<a href="#book-ml-safety" class="stat stat--book"><strong>New Book:</strong> Machine Learning in Safety-Critical Applications</a>
-									</div>
-									<p>After growing up in Hong Kong and completing my GCE A-Levels at the <a href="https://www.gsis.edu.hk/">German Swiss International School</a>, I moved to Munich to study Electrical Engineering and Information Technology at the <a href="https://www.tum.de/">Technical University of Munich (TUM)</a>, earning my B.Sc. (2014), M.Sc. (2017), and Dr.-Ing. degree (2023) &mdash; the latter with <em>summa cum laude</em>. My doctoral research, conducted jointly at the <a href="https://www.ce.cit.tum.de/msv/home/">Professur für Methoden der Signalverarbeitung (MSV)</a> and <a href="https://www.audi.de/">AUDI</a>, focused on building validation safety arguments for Machine Learning (ML)-based highly automated driving functions.</p>
-									<p>After my doctoral research, I joined <a href="https://neurocat.ai/">neurocat</a> as Senior Research Engineer and Artificial Intelligence (AI) Research Team Lead, where I led work on realistic image augmentations for perception model safety arguments. Since January 2025 I have been a Technical Consultant at <a href="https://www.dspace.com/">dSPACE</a>, helping teams design test strategies for ML-based Autonomous Driving (AD) and Advanced Driver Assistance Systems (ADAS) functions.</p>
-									<p>I care deeply about making AI systems safe and trustworthy &mdash; not just for today’s vehicles, but as a foundation for more capable future systems. If you’d like to discuss AI/ML safety, autonomous driving validation, or anything else in this space, I’d love to hear from you.</p>
-								</div>
-							</section>
+  <section class="section">
+    {% include section-head.html title="Co-authored Book" %}
+    <div class="feature">
+      <img class="feature__cover" src="{{ '/images/978-3-032-24993-7.webp' | relative_url }}" alt="Book cover: Machine Learning in Safety-Critical Applications" width="190" loading="lazy">
+      <div class="feature__body">
+        <span class="badge">New &middot; Springer Nature 2026</span>
+        <h3>Machine Learning in Safety-Critical Applications</h3>
+        <p class="muted">A guide to building rigorous safety arguments for ML-based systems, bridging research and the engineering practice required in regulated industries such as automated driving. Co-authored with Dr.-Ing. M. Koller.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="https://link.springer.com/book/9783032249937">View on Springer</a>
+          <a class="btn btn--ghost" href="{{ '/research/' | relative_url }}">More research</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-						<!-- Leadership -->
-							<section id="leadership">
-								<div class="container">
-									<h3>Management &amp; Leadership</h3>
-									<p>Alongside my technical work, I have taken on leadership and management responsibilities across academia and industry.</p>
-									<h4>Project Manager &mdash; dSPACE (2025&ndash;present)</h4>
-									<p>Project manager on client-facing engagements at dSPACE:</p>
-									<ul>
-										<li>Simulation validation platform project with a German OEM</li>
-										<li>System migration project with a German OEM</li>
-									</ul>
-									<p>Responsibilities across both projects include budget controlling, internal and external stakeholder synchronisation, risk management, and workshop organisation.</p>
-									<h4>AI Research Team Lead &mdash; neurocat (2023&ndash;2024)</h4>
-									<p>Led a team of four researchers, planning and running agile research sprints, facilitating retrospectives, and presenting results to senior management. Translated business requirements into actionable research goals and motivated the team to publish their work together.</p>
-									<h4>Research Supervision &mdash; TUM (2018&ndash;2023)</h4>
-									<p>Mentored 27 student researchers across 8 Master’s Theses, 6 Bachelor’s Theses, 6 Research Internships, and 7 Seminar Papers at the <a href="https://www.ce.cit.tum.de/msv/home/">Professur für Methoden der Signalverarbeitung</a>. Responsible for scoping projects, providing structured feedback, and guiding students from initial concept to final presentation. Multiple research papers were published together with these students as a result of this supervision.</p>
-									<h4>Course Facilitation Leadership (2021&ndash;present)</h4>
-									<p>Facilitated 20+ cohorts of online AI/ML safety courses across AGI Safety Fundamentals, Intro to ML Safety, and BlueDot Impact programmes, managing group dynamics, scheduling, and participant engagement for international cohorts.</p>
-									<h4>Project Management Training</h4>
-									<p>Completed internal dSPACE project management training aligned to PRINCE2, including <em>Leadership and Moderation in Projects</em> delivered by PS Consulting International.</p>
-								</div>
-							</section>
+  {%- if site.posts.size > 0 %}
+  <section class="section">
+    {% capture essays_url %}{{ '/essays/' | relative_url }}{% endcapture %}
+    {% include section-head.html title="Latest essays" link=essays_url link_text="All essays" %}
+    {% include essay-list.html posts=site.posts limit=3 %}
+  </section>
+  {%- endif %}
 
-						<!-- Two -->
-							<section id="research">
-								<div class="container">
-									<h3>Research</h3>
-									<p>My main research interests lie in ML and AI, specifically working on methods to support safety arguments for safety-critical applications. Previously, I researched signal processing techniques for Multiple-Input Multiple-Output (MIMO) communication systems.</p>
-									<p>Publications: <a href="https://scholar.google.com/citations?user=B0DF_sUAAAAJ">Google Scholar</a> &middot; <a href="http://mediatum.ub.tum.de/node?cunfold=1430000&dir=1430000&id=1430000">mediaTUM</a> &nbsp;|&nbsp; Dissertation: <a href="https://mediatum.ub.tum.de/doc/1694959/1694959.pdf">TUM mediaTUM</a> &nbsp;|&nbsp; Code: <a href="https://github.com/decandido">GitHub</a></p>
-									<h4>Peer Review</h4>
-									<p>I serve as a reviewer for:</p>
-									<ul>
-										<li>IEEE International Conference on Intelligent Transportation Systems (ITSC)</li>
-										<li>IEEE Intelligent Vehicles Symposium (IV)</li>
-										<li>IEEE Transactions on Intelligent Vehicles (T-IV)</li>
-										<li>ACM Journal on Autonomous Transportation Systems</li>
-										<li>I Can’t Believe It’s Not Better Workshop @ ICLR</li>
-										<li>I Can’t Believe It’s Not Better Workshop @ NeurIPS</li>
-									</ul>
-									<div class="features">
-										<article id="book-ml-safety">
-											<a class="image"><img src="images/978-3-032-24993-7.webp" alt="Book cover: Machine Learning in Safety-Critical Applications" /></a>
-											<div class="inner">
-												<a href="https://link.springer.com/book/9783032249937"><h4>Machine Learning in Safety-Critical Applications</h4></a>
-												<p>A comprehensive guide to applying ML models in safety-critical domains where failure has serious consequences. The book introduces methods and frameworks for building rigorous safety arguments for ML-based systems, bridging the gap between research and the engineering practices required in regulated industries such as autonomous driving. Co-authored with Dr.-Ing. M. Koller. Published by Springer Nature, 2026.</p>
-											</div>
-										</article>
-										<article>
-											<a class="image"><img src="images/cnn.png" alt="" /></a>
-											<div class="inner">
-												<a href="https://mediatum.ub.tum.de/doc/1694959/1694959.pdf"><h4>Validating Machine Learning-based Highly Automated Driving Functions by Diversity</h4></a>
-												<p>The main focus of my doctoral project was researching ML safety methods used to build validation safety arguments of ML-based safety-critical driving functions. I built safety arguments by validating various aspects of deep neural networks. In my research, I focused on the following methods: representation learning, self- and semi-supervised learning, clustering methods, interpretability methods, and the distributional shifts between public highway driving datasets. I primarily worked with time-series data on object lists.</p>
-											</div>
-										</article>
-										<article>
-											<a class="image"><img src="images/iou-object-detection.jpg" alt="" /><p style="font-size: 6px">&copy; A. Rosebrock, CC BY-SA 4.0</p>
-											</a>
-											<div class="inner">
-												<h4>Utilising Image Augmentations at neurocat</h4>
-												<p>At neurocat, I worked with my team on using realistic image augmentations generated by <em>aidkit</em> to: (i) build safety arguments of perception models; or (ii) fine-tune perception models with augmentations to improve performance in specific operational design domains. We primarily worked with open-source object detection and semantic segmentation models and datasets, e.g., Faster-RCNN, RetinaNet, DeepLabV3+, or the ZOD dataset. We built robust reporting methods which could be used in safety arguments and found training strategies to improve models’ performance in specific cases.</p>
-											</div>
-										</article>
-										<article>
-											<a class="image"><img src="images/dnn.png" alt="" /></a>
-											<div class="inner">
-												<h4>Machine Learning/Artificial Intelligence Safety</h4>
-												<p>Besides my doctoral research topic, I am interested in ML/AI research. I have worked on various projects related to ML safety, e.g., using reinforcement learning in automated driving or detecting adversarial attacks in ML models. I am also interested in AI safety technical research.</p>
-											</div>
-										</article>
-									</div>
-								</div>
-							</section>
+  <section class="section" id="contact">
+    <div class="cta">
+      <h2>Let's talk about AI safety</h2>
+      <p class="muted">Always happy to discuss alignment research, safety cases for ML, or running research teams well. Prefer to stay anonymous? <a href="{{ site.profiles.feedback }}">Leave me anonymous feedback</a>.</p>
+      <div class="actions actions--center">
+        <a class="btn btn--primary" href="{{ site.profiles.linkedin }}">Message on LinkedIn</a>
+        <a class="btn btn--ghost js-cal" rel="nofollow noopener noreferrer">Book a call</a>
+        <a class="btn btn--ghost" href="mailto:{{ site.profiles.email }}">Email</a>
+      </div>
+    </div>
+  </section>
 
-							<!-- Three -->
-								<section id="teaching">
-									<div class="container">
-										<h3>Teaching</h3>
-										<p>I was also a teaching assistant at MSV, working with two graduate level courses:</p>
-										<ul>
-											<li><a href="https://www.ce.cit.tum.de/msv/courses/master-lectures/signal-processing-and-machine-learning/">Signal Processing and Machine Learning</a> in the summer semesters '18–'21 (5 ECTS)</li>
-											<li><a href="https://www.ce.cit.tum.de/msv/courses/master-labs/convex-optimization-laboratory/">Convex Optimization Laboratory</a> in the summer semesters '18–'22 (5 ECTS)</li>
-										</ul>
-										<p>I completed both the <a href="https://www.prolehre.tum.de/en/prolehre/programs-services/courses-certification/certificates/foundation-level/">foundation level certificate</a> and the <a href="https://www.prolehre.tum.de/en/prolehre/programs-services/courses-certification/certificates/advanced-level/">advanced level certificate</a> for Teaching in Higher Education at Bavarian Universities. I took courses ranging from the theories of teaching and learning, through to advising and counselling students.</p>
-										<h4>Facilitating</h4>
-										<p>In my free time, I have found it rewarding and engaging to help facilitate (and participate in) various online courses related to AI/ML safety. Below are the courses I've facilitated with a link to the course for more information!</p>
-										<ul>
-											<li>AI Safety Fundamentals Germany</li>
-											<li><a href="https://aisafetyfundamentals.com/alignment-course-details/">BlueDot Impact: AI Safety Fundamentals</a></li>
-											<li><a href="https://aisafetyfundamentals.com/writing/">BlueDot Impact: Writing Intensive</a></li>
-											<li><a href="https://bluedot.org/courses/agi-strategy">BlueDot Impact: AGI Strategy</a></li>
-											<li><a href="https://bluedot.org/courses/technical-ai-safety">BlueDot Impact: Technical AI Safety</a></li>
-											<li><a href="https://course.mlsafety.org/">Center for AI Safety:Intro to ML Safety</a></li>
-										</ul>
-									</div>
-								</section>
-
-					<!-- education -->
-						<section id="education">
-							<div class="container">
-								<h3>Education</h3>
-									<ul class="timeline">
-										<li><strong>Dr.-Ing.</strong> in Electrical Engineering and Information Technology &mdash; <a href="https://www.tum.de/">Technical University of Munich</a>, Germany (2018–2023) <em>summa cum laude</em></li>
-										<li><strong>M.Sc.</strong> in Electrical Engineering and Information Technology &mdash; <a href="https://www.tum.de/">Technical University of Munich</a>, Germany (2014–2017)</li>
-										<li><strong>B.Sc.</strong> in Electrical Engineering and Information Technology &mdash; <a href="https://www.tum.de/">Technical University of Munich</a>, Germany (2011–2014)</li>
-										<li><strong>GCE A-Levels</strong> &mdash; <a href="https://www.gsis.edu.hk/">German Swiss International School</a>, Hong Kong (2011)</li>
-									</ul>
-							</div>
-						</section>
-							<!-- Four -->
-							<section id="contact">
-								<div class="container">
-									<h3>Contact</h3>
-									<p>I'm always happy to talk about AI safety, autonomous driving, or research more broadly. The best way to reach me is via <a href="https://www.linkedin.com/in/decandido">LinkedIn</a> &mdash; or if you&rsquo;d prefer, <a id="cal-link" rel="nofollow noopener noreferrer">schedule a call</a>. Prefer to stay anonymous? You can <a href="https://www.admonymous.co/decandido">leave me anonymous feedback</a> instead.</p>
-								</div>
-							</section>
-
-					</div>
-
-				<!-- Footer -->
-					<section id="footer">
-						<div class="container">
-							<ul class="copyright">
-								<li>&copy; Oliver De Candido. All rights reserved.</li><li>Design: <a href="http://html5up.net">HTML5 UP</a></li><li>Updated: 26/06/2026</li>
-							</ul>
-						</div>
-					</section>
-
-			</div>
-
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
-		<script>
-		(function () {
-			var seen = false;
-			function reveal() {
-				if (seen) return;
-				seen = true;
-				var el = document.getElementById('cal-link');
-				if (!el) return;
-				el.href = ['https://', 'cal', '.eu/', 'decandido', '/chat'].join('');
-				el.style.opacity = '1';
-				el.style.pointerEvents = 'auto';
-			}
-			var section = document.getElementById('contact');
-			if (section && 'IntersectionObserver' in window) {
-				var obs = new IntersectionObserver(function (e) {
-					if (e[0].isIntersecting) { reveal(); obs.disconnect(); }
-				}, { threshold: 0.3 });
-				obs.observe(section);
-			} else {
-				setTimeout(reveal, 3000);
-			}
-		}());
-		</script>
-
-	</body>
-</html>
+</div>

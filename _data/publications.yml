@@ -1,0 +1,10 @@
+# Selected publications shown on the Research page (4–6 recommended).
+# The section stays hidden while this list is empty.
+# Example entry:
+# - year: 2023
+#   title: Paper title
+#   authors: "<strong>O. De Candido</strong>, A. Coauthor, B. Coauthor"
+#   venue: IEEE Intelligent Vehicles Symposium (IV)
+#   pdf: https://...
+#   code: https://github.com/...
+[]
