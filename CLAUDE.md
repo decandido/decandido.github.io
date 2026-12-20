@@ -1,7 +1,10 @@
 # CLAUDE.md
 
-Personal website of Dr.-Ing. Oliver De Candido. Jekyll site built natively by GitHub Pages
-from `main` (no CI, no theme: `theme: null`). Multi-page, deep navy dark theme, plain CSS.
+Personal website of Dr.-Ing. Oliver De Candido. Jekyll site (no theme: `theme: null`), multi-page,
+deep navy dark theme, plain CSS. **Hosted on Cloudflare Pages**, which builds from this GitHub repo
+(build command `bundle exec jekyll build`, output `_site`; Ruby from `.ruby-version`). `Gemfile.lock`
+is committed and must keep the `x86_64-linux` platform (`bundle lock --add-platform x86_64-linux`)
+so Cloudflare's Linux builder can install it. Gems mirror GitHub Pages (`github-pages` 233, Jekyll 3.10).
 
 ## Structure
 
