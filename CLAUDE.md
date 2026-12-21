@@ -25,7 +25,7 @@ so Cloudflare's Linux builder can install it. Gems mirror GitHub Pages (`github-
 - `assets/css/site.css` — the only stylesheet. Design tokens on `:root` (bg `#0B1426`, surface `#13203A`,
   border `#1F2F4F`, text `#E6ECF5`, text-soft `#C9D4E5`, muted `#8FA3BF`, accent `#5EA8FF`, accent-2 `#8CC2FF`).
   Single breakpoint at 720px. Reuse tokens; don't hard-code new colours.
-- `assets/js/site.js` — only script: adds the cal.eu booking URL to `.js-cal` links on view/hover/focus
+- `assets/js/site.js` — only script: adds the cal.com booking URL (`cal.com/decandido/chat`) to `.js-cal` links on view/hover/focus
   (URL assembled at runtime to deter scrapers). No jQuery or frameworks.
 - `assets/fonts/` — self-hosted variable woff2: Inter (UI) and Source Serif 4 (essays). No external requests.
 - `images/` — `me-480.jpg` is the web-sized portrait (source `me.png` is 2.8 MB; don't reference it).
@@ -33,10 +33,12 @@ so Cloudflare's Linux builder can install it. Gems mirror GitHub Pages (`github-
 ## Conventions
 
 - British spelling and Oxford commas in all copy ("budget, stakeholders, and risk"). Proper names keep
-  their own spelling (Center for AI Safety, Convex Optimization Laboratory). OEM work: "2+" where a
-  number is needed, "multiple OEM engagements" in prose. Content claims must come from Oliver's real experience; never invent
+  their own spelling (Center for AI Safety, Convex Optimization Laboratory). Project counts: the stats
+  strip says "5+ customer projects managed"; prose says "multiple OEM engagements". Content claims must come from Oliver's real experience; never invent
   titles, roles, papers or numbers (use "30+ research projects supervised", "30+ cohorts").
 - New page: add `foo.html` with `permalink: /foo/` + eyebrow/heading/lede, and add it to `nav_items` in `_includes/nav.html`.
+- `site.css` and `site.js` are linked with `?v={{ site.time | date: '%s' }}` because Cloudflare lets
+  browsers cache assets for 4 hours; keep the suffix so each deploy is picked up immediately.
 - Grids use `repeat(auto-fit, minmax(min(Npx, 100%), 1fr))` so they collapse on phones.
 
 ## Local preview
