@@ -4,7 +4,7 @@
 (function () {
   var links = document.querySelectorAll('.js-cal');
   if (!links.length) return;
-  var href = ['https://', 'cal', '.eu/', 'decandido', '/chat'].join('');
+  var href = ['https://', 'cal', '.com/', 'decandido', '/chat'].join('');
 
   function reveal(el) {
     if (el.classList.contains('is-revealed')) return;
