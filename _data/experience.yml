@@ -1,4 +1,5 @@
 # Experience timeline, newest first. `current: true` fills the timeline dot.
+# One organisation: `org` + `url`. Several: an `orgs` list of `name` + `url` (each linked).
 - dates: 2025 – present
   role: Technical Consultant & Project Manager
   org: dSPACE
@@ -20,8 +21,11 @@
 
 - dates: 2018 – 2023
   role: Doctoral Researcher
-  org: TUM & AUDI
-  url: https://www.ce.cit.tum.de/msv/home/
+  orgs:
+    - name: TUM
+      url: https://www.ce.cit.tum.de/msv/home/
+    - name: AUDI
+      url: https://www.audi.de/
   points:
     - Validation safety arguments for ML-based highly automated driving
     - Supervised 30+ research projects, several leading to joint publications

@@ -1,9 +1,29 @@
-# "Research & Project Management" summary block at the top of the Experience page.
+# "Research & Project Management" cards on the Experience page (below the timeline).
+# figure: the big number or word on the card; label: what it counts.
 - title: Project management
-  text: "Multiple OEM engagements at dSPACE: budget control, stakeholder sync, risk management, and workshops."
+  icon: calendar
+  where: neurocat & dSPACE · 2023–present
+  figure: "5+"
+  label: customer projects managed
+  text: "Multiple customer engagements: budget control, stakeholder sync, risk management, and workshops."
+
 - title: Research team management
-  text: "Led 4 researchers at neurocat: sprint planning, retros, a roadmap from business needs, and reporting to leadership."
+  icon: people
+  where: neurocat · 2023–2024
+  figure: "4"
+  label: researchers led
+  text: Sprint planning, retros, a roadmap from business needs, and reporting to leadership.
+
 - title: Research supervision
-  text: 30+ research projects at TUM, from scoping and milestones to final presentation and publication.
+  icon: scholar
+  where: TUM · 2018–2023
+  figure: "30+"
+  label: research projects supervised
+  text: From scoping and milestones to final presentation and publication.
+
 - title: Training
-  text: "PRINCE2-aligned project management; <em>Leadership and Moderation in Projects</em> (PS Consulting International)."
+  icon: award
+  where: Professional development
+  figure: PRINCE2
+  label: aligned project management training
+  text: Plus <em>Leadership and Moderation in Projects</em> (PS Consulting International).

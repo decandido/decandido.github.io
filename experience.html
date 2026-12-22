@@ -8,25 +8,17 @@ lede: I was raised in Hong Kong, educated as an electrical engineer at TUM in Mu
 ---
 <div class="narrow">
 
-  <section class="panel panel--accent">
-    <h2>Research &amp; Project Management</h2>
-    <div class="summary-grid">
-      {%- for item in site.data.management %}
-      <div>
-        <h3>{{ item.title }}</h3>
-        <p class="muted">{{ item.text }}</p>
-      </div>
-      {%- endfor %}
-    </div>
-  </section>
-
-  <section class="section">
+  <section class="section section--tight">
     {% include section-head.html title="Timeline" %}
     <ol class="timeline">
       {%- for job in site.data.experience %}
       <li class="timeline__item{% if job.current %} timeline__item--current{% endif %}">
         <p class="timeline__dates">{{ job.dates }}</p>
-        <h3>{{ job.role }} <span class="muted">&middot; {% if job.url %}<a href="{{ job.url }}">{{ job.org }}</a>{% else %}{{ job.org }}{% endif %}</span></h3>
+        <h3>{{ job.role }} <span class="muted">&middot;
+          {%- if job.orgs %}
+            {%- for o in job.orgs %} {% if o.url %}<a href="{{ o.url }}">{{ o.name }}</a>{% else %}{{ o.name }}{% endif %}{% unless forloop.last %} &amp;{% endunless %}{% endfor %}
+          {%- else %} {% if job.url %}<a href="{{ job.url }}">{{ job.org }}</a>{% else %}{{ job.org }}{% endif %}
+          {%- endif %}</span></h3>
         <ul class="ticks ticks--soft">
           {%- for point in job.points %}
           <li>{{ point }}</li>
@@ -35,6 +27,26 @@ lede: I was raised in Hong Kong, educated as an electrical engineer at TUM in Mu
       </li>
       {%- endfor %}
     </ol>
+  </section>
+
+  <section class="section">
+    {% include section-head.html title="Research &amp; Project Management" %}
+    <p class="muted section-intro">How I have planned, led, and delivered research and engineering work across industry and academia.</p>
+    <div class="metrics">
+      {%- for item in site.data.management %}
+      {%- assign figure_chars = item.figure | size %}
+      <article class="metric">
+        <div class="metric__top">
+          <span class="card__icon">{% include icon.html name=item.icon %}</span>
+          <p class="kicker">{{ item.title }}</p>
+        </div>
+        <p class="metric__figure{% if figure_chars > 4 %} metric__figure--word{% endif %}">{{ item.figure }}</p>
+        <h3 class="metric__label">{{ item.label }}</h3>
+        <p class="metric__text">{{ item.text }}</p>
+        <p class="metric__where">{{ item.where }}</p>
+      </article>
+      {%- endfor %}
+    </div>
   </section>
 
   <section class="section">

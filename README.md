@@ -12,6 +12,7 @@ Most content lives in YAML files in `_data/`:
 
 | File | What it controls |
 | --- | --- |
+| `updates.yml` | The "Updates" box on the home page (new book, new role, new paper); newest first |
 | `pillars.yml` | The three "What I do" cards on the home page |
 | `stats.yml` | Key numbers under the home page hero |
 | `experience.yml`, `management.yml`, `education.yml` | Experience page |

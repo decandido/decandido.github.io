@@ -1,0 +1,35 @@
+{%- comment -%}
+  Home page "Updates" box, fed by _data/updates.yml (newest first, max 3).
+{%- endcomment -%}
+{%- if site.data.updates.size > 0 %}
+<section class="updates" aria-labelledby="updates-title">
+  <div class="updates__head">
+    <span class="updates__pulse" aria-hidden="true"></span>
+    <h2 id="updates-title">Updates</h2>
+  </div>
+  <ul class="updates__list">
+    {%- for update in site.data.updates limit: 3 %}
+    {%- case update.type -%}
+      {%- when "book" -%}{%- assign icon = "book" -%}{%- assign tag = "Book" -%}
+      {%- when "role" -%}{%- assign icon = "briefcase" -%}{%- assign tag = "New role" -%}
+      {%- when "paper" -%}{%- assign icon = "paper" -%}{%- assign tag = "Paper" -%}
+      {%- when "talk" -%}{%- assign icon = "people" -%}{%- assign tag = "Talk" -%}
+      {%- else -%}{%- assign icon = "award" -%}{%- assign tag = "News" -%}
+    {%- endcase %}
+    <li class="update">
+      <span class="update__icon">{% include icon.html name=icon %}</span>
+      <div class="update__body">
+        <p class="update__meta"><span class="tag">{{ tag }}</span>{% if update.when %}<span>{{ update.when }}</span>{% endif %}</p>
+        <h3 class="update__title">{{ update.title }}</h3>
+        {%- if update.text %}
+        <p class="update__text">{{ update.text }}</p>
+        {%- endif %}
+      </div>
+      {%- if update.url %}
+      <a class="update__link" href="{{ update.url }}">{{ update.link_text | default: "Read more" }} &rarr;</a>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</section>
+{%- endif %}

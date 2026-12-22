@@ -13,6 +13,9 @@ so Cloudflare's Linux builder can install it. Gems mirror GitHub Pages (`github-
   jekyll-sitemap; all on the GitHub Pages whitelist), essay permalink `/essays/:title/`.
   **`role` / `org` / `org_url` drive the home page headline**; change these for a job switch.
 - `_data/*.yml` — all CV content. Pages loop over these; prefer editing data over markup.
+  `updates.yml` feeds the home page "Updates" box (`_includes/updates.html`, first 3 entries; `type`
+  book/role/paper/talk picks icon + tag). `management.yml` feeds the metric cards (big `figure` +
+  `label`) in the "Research & Project Management" section below the Experience timeline.
   `publications.yml` is empty on purpose: the Research page shows the list only when it has entries.
 - Pages: `index.html` (home), `experience.html` (`/experience/`, nav label "Experience", h1 "About"),
   `research.html`, `teaching.html`, `essays/index.html`, `404.html`. Inner pages use front matter

@@ -1,0 +1,23 @@
+# "Updates" box on the home page, newest first. The first 3 are shown;
+# the box is hidden when this list is empty.
+#
+# type: book | role | paper | talk | other  (sets the icon and the tag)
+# when: free text shown next to the tag, e.g. "Coming 2027" or "January 2027"
+# url / link_text: optional link on the right
+#
+# Example of a new role:
+# - type: role
+#   when: January 2027
+#   title: Starting as Alignment Research Manager
+#   text: I'm joining <Organisation> to manage alignment research projects.
+#   url: https://example.org
+#   link_text: About the organisation
+
+- type: book
+  when: Coming 2027
+  title: "New book: Machine Learning in Safety-Critical Applications"
+  text: >-
+    My book with Dr.-Ing. M. Koller, a guide to building rigorous safety
+    arguments for ML-based systems, is coming in 2027 from Springer Nature.
+  url: https://link.springer.com/book/9783032249937
+  link_text: View on Springer
